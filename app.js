@@ -168,7 +168,129 @@ function canMake(id,qty){var m=item(id);if(!m||!m.available)return false;qty=qty
  for(var k in m.recipe){var ins=insumo(k);if(ins&&ins.qty<m.recipe[k]*qty-1e-9)return false}return true}
 function photo(id){try{return localStorage.getItem(PHOTO+id)}catch(e){return null}}
 function setPhoto(id,data){try{if(data)localStorage.setItem(PHOTO+id,data);else localStorage.removeItem(PHOTO+id);save()}catch(e){alertBox("Não foi possível guardar a foto neste aparelho (memória cheia).")}}
-function img(m){var p=photo(m.id);return p?'<img src="'+p+'" alt="'+esc(m.name)+'">':art(m)}
+/* fotos reais: Wikimedia Commons, licenças livres para uso comercial (créditos em creditos.html). Se a foto não carregar, fica a ilustração. */
+var PHOTOS={
+"isca": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Sma%C5%BEen%C3%A9_kap%C5%99%C3%AD_hranolky.jpg/330px-Sma%C5%BEen%C3%A9_kap%C5%99%C3%AD_hranolky.jpg",
+"https://commons.wikimedia.org/wiki/File:Sma%C5%BEen%C3%A9_kap%C5%99%C3%AD_hranolky.jpg",
+"Benreis",
+"CC BY-SA 4.0",
+"Smažené kapří hranolky.jpg"
+],
+"camarao": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Fried_shrimp_variations.jpg/330px-Fried_shrimp_variations.jpg",
+"https://commons.wikimedia.org/wiki/File:Fried_shrimp_variations.jpg",
+"Rachmaninoff",
+"CC BY-SA 4.0",
+"Fried shrimp variations.jpg"
+],
+"lula": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Fried_Calamari_Rings.jpg/330px-Fried_Calamari_Rings.jpg",
+"https://commons.wikimedia.org/wiki/File:Fried_Calamari_Rings.jpg",
+"Maksym Kozlenko",
+"CC BY-SA 4.0",
+"Fried Calamari Rings.jpg"
+],
+"batata": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Homemade_French_Fries_with_Fried_Egg.png/330px-Homemade_French_Fries_with_Fried_Egg.png.png",
+"https://commons.wikimedia.org/wiki/File:Homemade_French_Fries_with_Fried_Egg.png",
+"Horacio Cambeiro",
+"CC BY-SA 3.0",
+"Homemade French Fries with Fried Egg.png"
+],
+"mandioca": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Mandioca_frita_en_restaurante_de_Argentina.jpg/330px-Mandioca_frita_en_restaurante_de_Argentina.jpg",
+"https://commons.wikimedia.org/wiki/File:Mandioca_frita_en_restaurante_de_Argentina.jpg",
+"Horacio Cambeiro",
+"CC BY-SA 3.0",
+"Mandioca frita en restaurante de Argentina.jpg"
+],
+"bolinho": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Bolinho_de_bacalhau.jpg/330px-Bolinho_de_bacalhau.jpg",
+"https://commons.wikimedia.org/wiki/File:Bolinho_de_bacalhau.jpg",
+"GostinhoDeBrasil",
+"CC BY 3.0",
+"Bolinho de bacalhau.jpg"
+],
+"casquinha": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Casquinha_de_siri.jpg/330px-Casquinha_de_siri.jpg",
+"https://commons.wikimedia.org/wiki/File:Casquinha_de_siri.jpg",
+"Fabricio Zuardi",
+"CC BY 2.0",
+"Casquinha de siri.jpg"
+],
+"peixe2": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Grilled_Fish_with_Wild_Greens.jpg/330px-Grilled_Fish_with_Wild_Greens.jpg",
+"https://commons.wikimedia.org/wiki/File:Grilled_Fish_with_Wild_Greens.jpg",
+"Christin568",
+"CC BY-SA 4.0",
+"Grilled Fish with Wild Greens.jpg"
+],
+"moqueca": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Moqueca.jpg/330px-Moqueca.jpg",
+"https://commons.wikimedia.org/wiki/File:Moqueca.jpg",
+"BR",
+"CC BY-SA 4.0",
+"Moqueca.jpg"
+],
+"pastelcam": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Pastel_de_Bacalhau.jpg/330px-Pastel_de_Bacalhau.jpg",
+"https://commons.wikimedia.org/wiki/File:Pastel_de_Bacalhau.jpg",
+"T Chu",
+"CC BY 2.0",
+"Pastel de Bacalhau.jpg"
+],
+"milho": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Boiled_corn_on_a_white_plate.jpg/330px-Boiled_corn_on_a_white_plate.jpg",
+"https://commons.wikimedia.org/wiki/File:Boiled_corn_on_a_white_plate.jpg",
+"TudorTulok",
+"CC BY-SA 4.0",
+"Boiled corn on a white plate.jpg"
+],
+"coco": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Coconut_Drink%2C_Pangandaran.JPG/330px-Coconut_Drink%2C_Pangandaran.JPG",
+"https://commons.wikimedia.org/wiki/File:Coconut_Drink%2C_Pangandaran.JPG",
+"Crisco 1492",
+"CC BY-SA 3.0",
+"Coconut Drink, Pangandaran.JPG"
+],
+"cerveja": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/A_glass_of_cloudy_unfiltered_beer-_fascinating%21_%2827798855532%29.jpg/330px-A_glass_of_cloudy_unfiltered_beer-_fascinating%21_%2827798855532%29.jpg",
+"https://commons.wikimedia.org/wiki/File:A_glass_of_cloudy_unfiltered_beer-_fascinating%21_%2827798855532%29.jpg",
+"shankar s.",
+"CC BY 2.0",
+"A glass of cloudy unfiltered beer- fascinating! (27798855532).jpg"
+],
+"caipi": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Caipirinha_with_lime.jpg/330px-Caipirinha_with_lime.jpg",
+"https://commons.wikimedia.org/wiki/File:Caipirinha_with_lime.jpg",
+"rawpixel.com",
+"CC0",
+"Caipirinha with lime.jpg"
+],
+"caipiroska": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Caipiroska.JPG/330px-Caipiroska.JPG",
+"https://commons.wikimedia.org/wiki/File:Caipiroska.JPG",
+"Guitardemon666",
+"Domínio público",
+"Caipiroska.JPG"
+],
+"suco": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Orange_juice_1_edit1.jpg/330px-Orange_juice_1_edit1.jpg",
+"https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+"USDA",
+"Domínio público",
+"Orange juice 1 edit1.jpg"
+],
+"acai": [
+"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/A%C3%A7a%C3%AD_bowl_1_2018-07-07.jpg/330px-A%C3%A7a%C3%AD_bowl_1_2018-07-07.jpg",
+"https://commons.wikimedia.org/wiki/File:A%C3%A7a%C3%AD_bowl_1_2018-07-07.jpg",
+"FASTILY",
+"CC BY-SA 4.0",
+"Açaí bowl 1 2018-07-07.jpg"
+]
+};
+function img(m){var p=photo(m.id);if(p)return '<img src="'+p+'" alt="'+esc(m.name)+'">';var f=PHOTOS[m.id];return f?art(m)+'<img src="'+f[0]+'" alt="'+esc(m.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;inset:0" onerror="this.remove()">':art(m)}
 function alertBox(t){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},4000)}
 
 function consume(order,sign){order.items.forEach(function(it){var m=MENU.find(function(x){return x.id===it[0]});if(!m)return;
@@ -222,7 +344,7 @@ function beep(n,f){try{actx=actx||new (window.AudioContext||window.webkitAudioCo
 function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
 document.addEventListener("pointerdown",unlockAudio,{once:true});
 
-window.PNA={KIOSK:KIOSK,CATS:CATS,MENU:MENU,DELIVERY_FEE:DELIVERY_FEE,get S(){return S},brl:brl,esc:esc,pad:pad,hhmm:hhmm,num:num,rid:rid,
+window.PNA={PHOTOS:PHOTOS,KIOSK:KIOSK,CATS:CATS,MENU:MENU,DELIVERY_FEE:DELIVERY_FEE,get S(){return S},brl:brl,esc:esc,pad:pad,hhmm:hhmm,num:num,rid:rid,
  art:art,img:img,item:item,items:items,insumo:insumo,canMake:canMake,photo:photo,setPhoto:setPhoto,priceOf:function(id){return priceOf(S,id)},
  save:save,on:function(f){listeners.push(f)},createOrder:createOrder,addPaid:addPaid,setStatus:setStatus,consume:consume,
  reset:function(){try{Object.keys(localStorage).forEach(function(k){if(k===KEY)localStorage.removeItem(k)})}catch(e){}S=seed();save()},
