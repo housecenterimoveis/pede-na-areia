@@ -188,8 +188,10 @@ function addPaid(ord,fromRemote){
  consume(ord,1);S.orders.push(ord);save();
  if(!fromRemote)remote.send({t:"order",o:ord});
 }
+var RANK={aguardando:0,novo:1,preparo:2,pronto:3,entregue:4,cancelado:5};
 function setStatus(id,status,pager,fromRemote){
  var o=S.orders.find(function(x){return x.id===id});if(!o)return;
+ if(fromRemote&&(RANK[status]||0)<=(RANK[o.status]||0))return;
  o.status=status;if(pager!=null)o.pager=pager;if(status==="pronto")o.readyAt=Date.now();
  if(status==="cancelado")consume(o,-1);
  save();if(!fromRemote)remote.send({t:"status",id:id,s:status,p:o.pager});

@@ -184,7 +184,7 @@ function renderBar(){
  $("#barCount").textContent=c+(c===1?" item":" itens");$("#barTotal").textContent=P.brl(sub());
  var my=mine().map(function(id){return P.S.orders.find(function(o){return o.id===id})}).filter(function(o){return o&&o.status!=="entregue"});
  $("#track").hidden=!my.length||!!view;
- if(my.length){var last=my[my.length-1];$("#track").textContent=last.status==="pronto"?"Seu pedido está pronto!":"Acompanhar pedido nº "+last.n;$("#track").dataset.id=last.id;$("#track").style.bottom=c?"":"calc(16px + env(safe-area-inset-bottom,0px))"}
+ if(my.length){var last=my[my.length-1];$("#track").textContent=last.status==="pronto"&&!acked(last.id)?"Seu pedido está pronto!":"Meu pedido nº "+last.n;$("#track").dataset.id=last.id;$("#track").style.bottom=c?"":"calc(16px + env(safe-area-inset-bottom,0px))"}
 }
 function open(v){view=v;$("#sheet").hidden=!v;renderSheet();renderBar()}
 function renderSheet(){
@@ -221,14 +221,17 @@ function renderSheet(){
 function tick(){clearInterval(timer);secs=900;var f=function(){var el=$("#timer");if(!el){clearInterval(timer);return}el.textContent=P.pad(Math.floor(secs/60))+":"+P.pad(secs%60);if(secs===0){clearInterval(timer);P.toast("O Pix venceu. Gere um novo para continuar.");open("cart");return}secs--};f();timer=setInterval(f,1000)}
 
 var lastStatus={};
+function acked(id){try{return (JSON.parse(localStorage.getItem("pna_ack")||"[]")).indexOf(id)>=0}catch(e){return false}}
+function ack(id){try{var a=JSON.parse(localStorage.getItem("pna_ack")||"[]");if(a.indexOf(id)<0)a.push(id);localStorage.setItem("pna_ack",JSON.stringify(a.slice(-50)))}catch(e){}}
+var alarmFor=null;
 function watch(){mine().forEach(function(id){var o=P.S.orders.find(function(x){return x.id===id});if(!o)return;
- if(lastStatus[id]&&lastStatus[id]!==o.status&&o.status==="pronto"){if(o.mode==="entregar")AL.fire("O garçom já está levando até a mesa "+P.pad(o.mesa)+". Fique por perto.","Seu pedido está pronto e a caminho da sua mesa!","Ok, estou aguardando");else AL.fire("Retire no balcão"+(o.pager?" com o pager nº "+P.pad(o.pager):"")+".");if(view!=="order:"+id)open("order:"+id)}if(lastStatus[id]==="pronto"&&o.status==="entregue")AL.stop();lastStatus[id]=o.status})}
+ if(lastStatus[id]&&lastStatus[id]!==o.status&&o.status==="pronto"&&!acked(id)){alarmFor=id;if(o.mode==="entregar")AL.fire("O garçom já está levando até a mesa "+P.pad(o.mesa)+". Fique por perto.","Seu pedido está pronto e a caminho da sua mesa!","Ok, estou aguardando");else AL.fire("Retire no balcão"+(o.pager?" com o pager nº "+P.pad(o.pager):"")+".");if(view!=="order:"+id)open("order:"+id)}if(lastStatus[id]==="pronto"&&o.status==="entregue")AL.stop();lastStatus[id]=o.status})}
 
 document.addEventListener("click",function(e){
  var t=e.target.closest("button");if(!t)return;
  if(t.dataset.jump){var i=+t.dataset.jump;document.querySelectorAll("#cats button").forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});var s=document.getElementById("cat"+i);if(s)s.scrollIntoView({behavior:"smooth"});return}
  if(t.id==="sound"){AL.unlock();setTimeout(AL.test,400);return}
- if(t.id==="ackAlarm"){AL.stop();return}
+ if(t.id==="ackAlarm"){if(alarmFor)ack(alarmFor);alarmFor=null;AL.stop();return}
  if(t.hasAttribute("data-close")){clearInterval(timer);open(null);return}
  if(t.dataset.plus){var id=t.dataset.plus;if(P.canMake(id,(cart[id]||0)+1))cart[id]=(cart[id]||0)+1}
  else if(t.dataset.minus){var id2=t.dataset.minus;if(cart[id2]){cart[id2]--;if(!cart[id2])delete cart[id2]}if(view==="cart"&&!count()){open(null);renderMenu();return}}
@@ -247,7 +250,7 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es
  var obs=function(){document.querySelectorAll("section.cat").forEach(function(s){io.observe(s)})};setTimeout(obs,0);P.on(function(){io.disconnect();setTimeout(obs,0)})}
 P.on(function(){watch();renderMenu();renderBar();if(view&&view.indexOf("order:")===0)renderSheet()});
 renderCats();renderMenu();renderBar();
-(function(){var act=mine().map(function(id){return P.S.orders.find(function(o){return o.id===id})}).filter(function(o){return o&&o.status!=="entregue"&&o.status!=="cancelado"});act.forEach(function(o){lastStatus[o.id]=o.status});if(act.length)open("order:"+act[act.length-1].id)})();
+mine().forEach(function(id){var o=P.S.orders.find(function(x){return x.id===id});if(o)lastStatus[id]=o.status});
 P.remote.start();
 })();
 </script>
