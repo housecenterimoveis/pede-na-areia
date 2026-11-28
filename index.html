@@ -119,8 +119,8 @@ var MESA=(function(){try{var m=parseInt(new URLSearchParams(location.search).get
 $("#mesa").textContent="Mesa "+P.pad(MESA);
 $("#kname").textContent=P.KIOSK.name;$("#kplace").textContent=P.KIOSK.place;
 var cart={}, view=null, mode="retirar", name="", pend=null, timer=null, secs=900;
-function mine(){try{return JSON.parse(sessionStorage.getItem("pna_mine")||"[]")}catch(e){return []}}
-function addMine(id){var m=mine();m.push(id);try{sessionStorage.setItem("pna_mine",JSON.stringify(m))}catch(e){}}
+function mine(){try{var a=JSON.parse(localStorage.getItem("pna_mine")||"[]"),lim=Date.now()-12*3600000;return a.filter(function(x){return x&&x.t>lim}).map(function(x){return x.id})}catch(e){return []}}
+function addMine(id){try{var a=JSON.parse(localStorage.getItem("pna_mine")||"[]");a.push({id:id,t:Date.now()});localStorage.setItem("pna_mine",JSON.stringify(a.slice(-20)))}catch(e){}}
 function count(){var c=0;for(var k in cart)c+=cart[k];return c}
 function sub(){var s=0;for(var k in cart)s+=P.priceOf(k)*cart[k];return s}
 
@@ -204,6 +204,7 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es
  var obs=function(){document.querySelectorAll("section.cat").forEach(function(s){io.observe(s)})};setTimeout(obs,0);P.on(function(){io.disconnect();setTimeout(obs,0)})}
 P.on(function(){watch();renderMenu();renderBar();if(view&&view.indexOf("order:")===0)renderSheet()});
 renderCats();renderMenu();renderBar();
+(function(){var act=mine().map(function(id){return P.S.orders.find(function(o){return o.id===id})}).filter(function(o){return o&&o.status!=="entregue"&&o.status!=="cancelado"});act.forEach(function(o){lastStatus[o.id]=o.status});if(act.length)open("order:"+act[act.length-1].id)})();
 P.remote.start();
 })();
 </script>
