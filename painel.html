@@ -110,6 +110,8 @@ td.r,th.r{text-align:right}
 }
 .hide-sm{}
 @media (max-width:600px){.hide-sm{display:none}}
+.pg summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:2px 0}
+.pg .pagers{margin-top:6px}
 </style>
 </head>
 <body>
@@ -173,8 +175,8 @@ function vPedidos(){
 function ordCard(o,used){
  var late=o.status!=="pronto"&&(Date.now()-o.at)>20*60000;
  var act="";
- if(o.status==="novo")act='<div class="meta">Entregue um pager ao cliente:</div><div class="pagers">'+Array.from({length:15},function(_,i){var p=i+1;return '<button data-accept="'+o.id+'" data-pager="'+p+'" '+(used.indexOf(p)>=0?"disabled":"")+' aria-label="Pager '+p+'">'+P.pad(p)+'</button>'}).join("")+'</div><button data-accept="'+o.id+'" data-pager="0">'+(o.mode==="entregar"?"Aceitar (levar na mesa)":"Aceitar sem pager")+'</button>';
- if(o.status==="preparo")act='<button class="sun" data-ready="'+o.id+'">Pronto: '+(o.pager?"tocar pager "+P.pad(o.pager):"avisar cliente")+'</button>';
+ if(o.status==="novo")act='<button class="primary" data-accept="'+o.id+'" data-pager="0">Aceitar pedido</button>'+(o.mode==="entregar"?'':'<details class="pg"><summary>Cliente quer pager? (opcional)</summary><div class="pagers">'+Array.from({length:10},function(_,i){var p=i+1;return '<button data-accept="'+o.id+'" data-pager="'+p+'" '+(used.indexOf(p)>=0?"disabled":"")+' aria-label="Aceitar com pager '+p+'">'+P.pad(p)+'</button>'}).join("")+'</div></details>');
+ if(o.status==="preparo")act='<button class="sun" data-ready="'+o.id+'">Pronto: avisar no celular'+(o.pager?" e tocar pager "+P.pad(o.pager):"")+'</button>';
  if(o.status==="pronto")act='<button data-done="'+o.id+'">Marcar como entregue</button>';
  return '<article class="ord '+(o.status==="novo"?"new":"")+'"><header><h3>Nº '+o.n+' · Mesa '+P.pad(o.mesa)+'</h3><span class="age '+(late?"late":"")+'">'+ago(o.at)+'</span></header>'+
  '<div class="meta">'+P.esc(o.name)+' · '+(o.mode==="entregar"?"levar na mesa":"retira no balcão")+' · '+P.brl(o.total)+' pago no Pix'+(o.pager?' · pager '+P.pad(o.pager):'')+'</div>'+
@@ -269,7 +271,7 @@ document.addEventListener("click",function(e){
  if(t.id==="auto"){if(auto){clearInterval(auto);auto=null}else{simulate();auto=setInterval(simulate,25000)}render();return}
  if(t.id==="reset"){if(t.dataset.confirm){P.reset();knownIds={};P.S.orders.forEach(function(o){knownIds[o.id]=1});P.toast("Demonstração recomeçada com os dados de exemplo.");delete t.dataset.confirm;t.textContent="Recomeçar demonstração"}else{t.dataset.confirm="1";t.textContent="Toque de novo para confirmar";setTimeout(function(){delete t.dataset.confirm;t.textContent="Recomeçar demonstração"},4000)}return}
  if(t.dataset.accept){P.setStatus(t.dataset.accept,"preparo",+t.dataset.pager);if(+t.dataset.pager)P.toast("Entregue o pager "+P.pad(+t.dataset.pager)+" ao cliente.");return}
- if(t.dataset.ready){var o=P.S.orders.find(function(x){return x.id===t.dataset.ready});P.setStatus(t.dataset.ready,"pronto");P.toast(o&&o.pager?"Pager "+P.pad(o.pager)+" tocando. O cliente também foi avisado no celular.":"Cliente avisado no celular.");return}
+ if(t.dataset.ready){var o=P.S.orders.find(function(x){return x.id===t.dataset.ready});P.setStatus(t.dataset.ready,"pronto");P.toast(o&&o.pager?"Cliente avisado no celular e pager "+P.pad(o.pager)+" tocando.":"Cliente avisado no celular.");return}
  if(t.dataset.done){P.setStatus(t.dataset.done,"entregue");return}
  if(t.dataset.avail){var st=P.S.menu.find(function(m){return m.id===t.dataset.avail});st.available=!st.available;P.save();return}
  if(t.dataset.photo){photoFor=t.dataset.photo;$("#file").value="";$("#file").click();return}
