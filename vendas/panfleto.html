@@ -125,19 +125,19 @@ h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Inter Display","Inter",sans-se
   </div>
 </div>
 
-<script src="../qr.js"></script>
+<script src="../demo/qr.js"></script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 var WHATSAPP = "5511993633555";      // 55 + DDD + número, só dígitos
 var NUMERO_VISIVEL = "(11) 99363-3555";
-var SITE = "https://housecenterimoveis.github.io/pede-na-areia/vendas/";
+var SITE = "https://pedenareia.com.br/";
 /* ======================== */
 function qrSvg(text){var q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true});}
 document.getElementById("qr-site").innerHTML = qrSvg(SITE + "?origem=panfleto");
 document.getElementById("qr-wa").innerHTML = qrSvg("https://wa.me/" + WHATSAPP + "?text=" +
   encodeURIComponent("Olá! Vi o panfleto do Pede na Areia."));
 document.querySelectorAll(".js-num").forEach(function(e){e.textContent = NUMERO_VISIVEL;});
-document.querySelectorAll(".js-site").forEach(function(e){e.textContent = SITE.replace("https://","");});
+document.querySelectorAll(".js-site").forEach(function(e){e.textContent = SITE.replace("https://","").replace(/\/$/,"");});
 </script>
 </body>
 </html>

@@ -2,35 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pede na Areia · Créditos das fotos</title>
-<style>
-:root{--bg:#eef4f5;--fg:#0f2a33;--muted:#5b7279;--accent:#0a7c86;--line:#d6e2e5;--card:#ffffff;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme: dark){:root{--bg:#0b1a1f;--fg:#e6f1f3;--muted:#93abb1;--line:#23434c;--card:#12262c;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:760px;margin:0 auto}
-h1{font-size:1.4rem;margin:0 0 6px}p{color:var(--muted);max-width:65ch}
-ul{list-style:none;padding:0;display:grid;gap:8px}
-li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:12px;align-items:center}
-li img{width:56px;height:50px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
-li small{color:var(--muted);display:block;overflow-wrap:anywhere}
-a{color:var(--accent)}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Créditos das fotos</title>
+<meta name="robots" content="noindex">
+<script>location.replace("demo/creditos.html"+location.search+location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=demo/creditos.html"></noscript>
 </head>
-<body>
-<div class="wrap">
-<h1>Créditos das fotos</h1>
-<p>As fotos do cardápio de demonstração são do Wikimedia Commons, com licenças que permitem uso comercial. Na versão de cada quiosque, elas são trocadas pelas fotos dos pratos de verdade.</p>
-<ul id="l"></ul>
-<p><a href="./">Voltar ao cardápio</a></p>
-</div>
-<script src="app.js"></script>
-<script>
-var P=window.PNA,h="";
-Object.keys(P.PHOTOS).forEach(function(id){var f=P.PHOTOS[id],m=P.item(id);
- h+='<li><img src="'+f[0]+'" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>'+P.esc(m?m.name:id)+'</b><small>Foto: '+P.esc(f[2])+' · '+P.esc(f[3])+' · <a href="'+f[1]+'" target="_blank" rel="noopener">'+P.esc(f[4])+'</a></small></div></li>'});
-document.getElementById("l").innerHTML=h;
-</script>
-</body>
+<body style="font-family:system-ui,sans-serif;padding:24px"><p>Esta página mudou de endereço. <a href="demo/creditos.html">Abrir</a></p></body>
 </html>
