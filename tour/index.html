@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pede na Areia · Veja como funciona</title>
+<style>
+:root{--bg:#fbf8f2;--sand:#f1e6cf;--ink:#14303a;--muted:#5a6b70;--sea:#0d7c86;--sea-deep:#0a5f67;--soft:#dcefee;--line:#e3dccd;--sun:#e8892c;--wa:#1f9d55;--red:#d64545}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.tour{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:4px 0 12px;color:var(--sea)}
+.stage{background:var(--sand);border-radius:20px;padding:18px;display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start;min-height:430px}
+.lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:6px;text-align:center}
+.phone{width:230px;height:390px;background:#0d1b20;border-radius:30px;padding:9px}
+.scr{background:#fff;border-radius:22px;height:100%;overflow:hidden;padding:14px 12px;font-size:.78rem;position:relative}
+.panel{background:#fff;border-radius:14px;border:1px solid var(--line);height:390px;padding:14px;font-size:.85rem;overflow:hidden}
+.bar{display:flex;justify-content:space-between;font-weight:800;color:var(--sea);margin-bottom:8px}
+.item{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px;margin-bottom:6px}
+.ph{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f6c177,#e8892c);flex:none}
+.ph.b{background:linear-gradient(135deg,#8ed1d6,#0d7c86)}.ph.c{background:linear-gradient(135deg,#f3b5a5,#d64545)}
+.item b{display:block}.item small{color:var(--muted)}
+.btn{display:block;text-align:center;border-radius:10px;padding:8px;font-weight:700;margin-top:8px;background:var(--sea);color:#fff}
+.btn.ghost{background:#fff;color:var(--sea);border:2px solid var(--sea)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:700;background:var(--soft);color:var(--sea-deep)}
+.tag.o{background:#fde7cf;color:#a85a0d}.tag.g{background:#d9f2e2;color:#16703c}.tag.r{background:#fbdcdc;color:var(--red)}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.qr{width:120px;height:120px;margin:10px auto;background:conic-gradient(#14303a 25%,#fff 0 50%,#14303a 0 75%,#fff 0) 0 0/24px 24px;border:8px solid #fff;outline:2px solid #14303a;border-radius:4px}
+.pix{width:110px;height:110px;margin:8px auto;background:conic-gradient(#0a5f67 25%,#fff 0 50%,#0a5f67 0 75%,#fff 0) 0 0/18px 18px;border:6px solid #fff;outline:2px solid #0a5f67}
+.empty{color:var(--muted);text-align:center;margin-top:120px}
+.alarm{background:var(--sun);color:#fff;border-radius:14px;padding:16px;text-align:center;font-weight:800;font-size:1rem;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.cap{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cap h2{margin:0 0 4px;font-size:1.05rem}.cap p{margin:0;color:var(--ink)}
+.nav{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.nav button,.nav a{font:inherit;font-weight:700;border-radius:12px;padding:.7rem 1.1rem;border:2px solid var(--sea);background:#fff;color:var(--sea);cursor:pointer;text-decoration:none}
+.nav .primary{background:var(--sea);color:#fff}
+.dots{display:flex;gap:6px;margin-left:auto}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--sea)}
+.cta{display:none;margin-top:12px;text-align:center;background:var(--wa);color:#fff;font-weight:800;padding:1rem;border-radius:14px;text-decoration:none;font-size:1.05rem}
+.cta.show{display:block}
+.skip{border:none!important;color:var(--muted)!important;background:none!important;font-weight:600!important}
+@media(max-width:700px){.stage{grid-template-columns:1fr;justify-items:center}.panel{width:100%}}
+
+.fi{animation:fi .5s both}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.beach{text-align:center;font-size:2.1rem;line-height:1.6;margin-top:20px}
+.walk{display:inline-block;animation:walk 1.4s ease-in-out infinite alternate}@keyframes walk{to{transform:translateX(26px)}}
+.bob{display:inline-block;animation:bob 1s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
+.scan{position:relative;width:120px;height:120px;margin:10px auto;overflow:hidden}.scan::after{content:"";position:absolute;left:0;right:0;height:4px;background:var(--sea);animation:sc 1.2s linear infinite}@keyframes sc{from{top:0}to{top:116px}}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--line);margin:2px;font-weight:700}.pill.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tog{display:inline-block;width:36px;height:20px;border-radius:99px;background:var(--line);position:relative;vertical-align:middle}.tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.3s}.tog.on{background:var(--red)}.tog.on::after{left:18px}
+.pulse{animation:pulse 1s infinite}
+.fo{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;flex:none;vertical-align:middle}.fo b{font-size:1.3rem}.fo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gi{text-align:center;font-size:.7rem;font-weight:700}
+.full{display:none;position:absolute;inset:0;border-radius:20px;overflow:hidden;z-index:5;background:#000}.full.on{display:block}.full img{width:100%;height:100%;object-fit:cover}
+.shot{width:100%;display:block}.scr{padding:0!important}.scr .shot{border-radius:0}.panel{padding:0!important}.panel img.pn{width:100%}.panel .bar,.panel .card,.panel .empty{margin:14px}
+.alarm{animation:pulse 1s infinite}img.alarm{filter:saturate(1.3);animation:pulse 1s infinite;transform-origin:top}
+.phone{height:420px}.scr{overflow:hidden}
+body.rec{padding:0}body.rec .nav,body.rec h1{display:none}body.rec .tour{max-width:none;padding:14px}
+body.rec .stage{grid-template-columns:1fr;justify-items:center;gap:8px;min-height:0;height:1010px;padding:14px;align-content:start}
+body.rec .stage>div{width:100%}body.rec .phone{width:310px;height:610px;margin:0 auto}body.rec .panel{height:370px;width:100%}
+body.rec .cap{margin-top:14px;padding:18px 22px}body.rec .cap h2{font-size:1.5rem}body.rec .cap p{font-size:1.2rem}
+body.rec .cta{font-size:1.4rem;padding:1.3rem}
+body.rec .full{border-radius:20px}
+body.emb h1{display:none}body.emb .tour{padding:10px;display:flex;flex-direction:column}body.emb .nav{order:-1;margin:0 0 10px}body.emb .cta{order:5}body.emb .more{display:none}
+.more{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.more a{font-weight:700;border-radius:12px;padding:.6rem 1rem;border:2px solid var(--sea);color:var(--sea);text-decoration:none;background:#fff}
+</style>
+</head>
+<body>
+<div class="tour">
+<h1>Veja o Pede na Areia funcionando</h1>
+<div class="stage" style="position:relative"><div class="full" id="full"></div>
+  <div><div class="lbl">Celular do cliente</div><div class="phone"><div class="scr" id="cli"></div></div></div>
+  <div><div class="lbl">Painel do dono</div><div class="panel" id="dono"></div></div>
+</div>
+<div class="cap"><h2 id="t"></h2><p id="x"></p></div>
+<div class="nav">
+  <button id="back">Voltar</button>
+  <button class="primary" id="next">Próximo</button>
+  <button id="snd">🔊 Ouvir narração</button>
+  <button class="skip" id="skip">Pular tour</button>
+  <div class="dots" id="dots"></div>
+</div>
+<a class="cta" id="cta" href="https://wa.me/5511993633555?text=Ol%C3%A1!%20Vi%20o%20tour%20do%20Pede%20na%20Areia%20e%20quero%20no%20meu%20quiosque." target="_blank" rel="noopener">Quero no meu quiosque (WhatsApp)</a>
+<div class="more"><a href="../demo/" target="_top">Testar o pedido você mesmo (demonstração)</a><a href="pede-na-areia-tour-vertical.mp4" download>Baixar o vídeo (MP4)</a></div>
+<audio id="aud" preload="none"></audio>
+</div>
+<script>
+var AUDIO_BASE="audio/cena"; // arquivos cena1.mp3 … cena8.mp3
+
+
+
+function im(src,cls){return '<img class="shot fi '+(cls||'')+'" src="'+src+'" alt="">'}
+function C(n){return im('telas/c-'+n+'.jpg')}
+function P(n){return im('telas/p-'+n+'.jpg','pn')}
+function F(n,over){return {f:'<div class="full fi"><img src="img/'+n+'.jpg" alt="">'+(over||'')+'</div>'}}
+function bar(l,r){return '<div class="bar fi"><span>'+l+'</span><span>'+(r||'')+'</span></div>'}
+function card(h){return '<div class="card fi">'+h+'</div>'}
+var waitD='<div class="empty fi">Aguardando pedidos…</div>';
+/* b = [segundos, celular|null, painel|null, foto cheia|null|false(sai da foto)] */
+var POS={"mesas-esperando":"40%",garcom:"28%","cliente-qr":"60%",praia:"72%"};
+var S=[
+{t:"Mais um dia de praia",x:"Quiosque cheio, cliente esperando, garçom correndo… e os pedidos começam a chegar. Com o Pede na Areia, o cliente pede e paga direto pelo celular.",
+ b:[[0,null,null,'praia'],[3,null,null,'quiosque-cheio'],[6.5,null,null,'garcom'],
+    [10.5,C('cardapio'),P('pago'),false],[15.5,C('pago'),null,false]]},
+{t:"QR code na mesa",x:"O cliente aponta a câmera e o cardápio abre na hora, no navegador. Sem instalar nada. Com fotos e idiomas: português, inglês e espanhol.",
+ b:[[0,null,null,'mesas-esperando'],[2.8,null,null,'cliente-qr'],[5.3,C('cardapio'),P('cardapio'),false],[8.3,C('idioma-es'),null,false]]},
+{t:"Escolhe e personaliza",x:"Ele escolhe, coloca observação (sem cebola, com gelo) e decide: entrega na mesa ou retirada no balcão.",
+ b:[[0,C('cardapio-item'),P('cardapio'),false],[2.5,C('pedido-opcoes'),null,false]]},
+{t:"Pix na hora",x:"O dinheiro cai direto na conta do quiosque. Sem calote, sem cliente sumindo sem pagar.",
+ b:[[0,C('pix'),'<div class="empty fi" style="margin-top:120px">⏳ Aguardando Pix…<br><small>o pedido só aparece depois de pago</small></div>',false],[2.8,C('pago'),P('pago'),false]]},
+{t:"O painel do dono",x:"Pagou, o pedido aparece. A cozinha toca em Preparar, depois em Pronto, e o sistema avisa o cliente.",
+ b:[[0,C('pago'),P('pago'),false],[4,C('pago'),P('prep'),false],[6.5,C('pronto'),P('pronto'),false]]},
+{t:"Alarme de pronto",x:"O celular do cliente toca e repete até ele tocar em OK. Ninguém precisa procurar cliente pela areia.",
+ b:[[0,C('pronto'),P('pronto'),false],[3,C('pronto').replace('shot fi','shot fi alarm'),null,false]]},
+{t:"E tem mais",x:"Retirada com senha, pausa de pedidos quando a casa enche, comanda para pagar no final e Modo Garçom para atender direto na mesa ou no guarda-sol.",
+ b:[[0,bar('Retirada')+'<div style="text-align:center;margin-top:40px" class="fi">Sua senha<br><b style="font-size:2.4rem;color:#0d7c86">R-23</b><br>Retire no balcão</div>',bar('Recursos')+card('🔢 <b>Retirada com senha</b>'),false],
+    [3,bar('Maré Alta')+'<div style="text-align:center;margin-top:50px" class="fi"><span class="tag r">⏸ Pedidos pausados</span><br><br>Voltamos em instantes!</div>',bar('Recursos')+card('🔢 Retirada com senha')+card('⏸ <b>Pausar pedidos</b> <span class="tog on"></span>'),false],
+    [6,bar('Comanda','Mesa 1')+'<div style="text-align:center;margin-top:40px" class="fi">Código da comanda<br><b style="font-size:2rem;color:#0d7c86">4821</b><br><small>pague só no final</small></div>',bar('Recursos')+card('🔢 Retirada com senha')+card('⏸ Pausar pedidos')+card('🧾 <b>Comanda</b> (pagar no final)'),false],
+    [8.7,null,null,'garcom']]},
+{t:"Quero no meu quiosque",x:"Quer ver como o Pede na Areia funciona no seu quiosque? Toque em “Quero no meu quiosque” e fale com nossa equipe no WhatsApp. A gente mostra o sistema e explica como funciona a implantação.",
+ b:[[0,null,null,'quiosque-cheio'],[4.5,null,null,'cliente-qr']]}
+];
+var i=0,$=function(id){return document.getElementById(id)};
+var dots=$("dots");S.forEach(function(){dots.appendChild(document.createElement("i"))});
+var auto=false,t0=0,bi=-1,sceneAud=false;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));var s=S[i];
+ $("t").textContent=(i+1)+". "+s.t;$("x").textContent=s.x;
+ [].forEach.call(dots.children,function(d,k){d.className=k===i?"on":""});
+ $("cta").className="cta"+(i===S.length-1?" show":"");
+ $("next").textContent=i===S.length-1?"Recomeçar":"Próximo";$("back").style.visibility=i?"visible":"hidden";
+ var a=$("aud");a.pause();a.removeAttribute("src");a.load();$("snd").textContent="🔊 Ouvir narração";
+ a.src=AUDIO_BASE+(i+1)+".mp3";bi=-1;t0=performance.now();$("cli").innerHTML="";$("dono").innerHTML="";$("full").className="full";tick();if(auto)play();}
+function play(){var a=$("aud");var p=a.play();if(p&&p.catch)p.catch(function(){$("snd").textContent="🔇 Sem áudio nesta cena"});}
+function clock(){var a=$("aud");return(!a.paused&&a.currentTime>0)?a.currentTime:(performance.now()-t0)/1000}
+function tick(){var b=S[i].b,t=clock(),k=bi;
+ for(var j=0;j<b.length;j++){if(t>=b[j][0])k=j}
+ if(k>bi&&k>=0){bi=k;var e=b[k];if(e[3]){$("full").innerHTML='<img class="fi" style="object-position:'+(POS[e[3]]||"50%")+' 50%" src="img/'+e[3]+'.jpg" alt="">';$("full").className="full on"}else if(e[3]===false){$("full").className="full"}if(e[1]!==null)$("cli").innerHTML=e[1];if(e[2]!==null)$("dono").innerHTML=e[2]}
+}
+setInterval(tick,150);
+$("next").onclick=function(){show(i===S.length-1?0:i+1)};
+$("back").onclick=function(){show(i-1)};
+$("skip").onclick=function(){auto=false;show(S.length-1)};
+$("snd").onclick=function(){auto=true;$("aud").currentTime=0;t0=performance.now();bi=-1;play()};
+$("aud").onplaying=function(){$("snd").textContent="🔊 Tocando…";bi=-1};
+$("aud").onerror=function(){$("snd").textContent="🔇 Sem áudio nesta cena";if(auto&&i<S.length-1){var k=i;setTimeout(function(){if(auto&&i===k)show(k+1)},4000)}};
+$("aud").onended=function(){if(auto&&i<S.length-1)show(i+1)};
+document.onkeydown=function(e){if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("back").click()};
+if(/[?&]rec/.test(location.search))document.body.className="rec";
+if(/[?&]embed/.test(location.search))document.body.classList.add("emb");
+show(0);
+</script>
+</body>
+</html>
