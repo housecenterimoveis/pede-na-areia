@@ -84,6 +84,7 @@ section h2{font-size:clamp(1.55rem,4vw,2.2rem);font-weight:800;margin-bottom:.6r
 
 /* Vídeo */
 .video{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0d1b20;color:#eef3f1;display:grid;place-items:center;text-align:center;position:relative}
+.tourbox{border-radius:18px;overflow:hidden;background:#fbf8f2;border:1px solid var(--line)}.tourbox iframe{width:100%;height:880px;border:0;display:block}@media(max-width:700px){.tourbox iframe{height:1300px}}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video .ph{display:grid;gap:.6rem;justify-items:center;padding:1rem}
 .video .ph svg{width:64px;height:64px;opacity:.85}
@@ -229,15 +230,10 @@ footer{padding:2rem 0;color:var(--muted);font-size:.85rem;text-align:center}
 
   <section class="alt" id="video">
     <div class="wrap">
-      <h2>Veja em 1 minuto</h2>
-      <p class="sub">Um pedido de verdade, da mesa até a entrega.</p>
-      <div class="video" id="videoBox">
-        <div class="ph">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <strong>Vídeo em breve</strong>
-          <span>Enquanto isso, teste a demonstração acima.</span>
-        </div>
-      </div>
+      <h2>Veja como funciona</h2>
+      <p class="sub">Toque em “Ouvir narração” e acompanhe um pedido de verdade, da mesa até o aviso de pronto. Dura menos de 2 minutos.</p>
+      <div class="tourbox" id="videoBox"><iframe src="tour/?embed" title="Tour narrado do Pede na Areia" loading="lazy" allow="autoplay"></iframe></div>
+      <p class="tip" style="margin-top:.9rem">Quer testar você mesmo? <a href="demo/">Faça um pedido na demonstração →</a> · <a href="tour/pede-na-areia-tour-vertical.mp4" download>Baixar o vídeo para ver no celular</a></p>
     </div>
   </section>
 
